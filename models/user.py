@@ -8,6 +8,12 @@ import datetime
 
 DB_PATH = "db/Patient-First.db"
 
+class Region(IntEnum):
+    PARIS = 1
+    RENNES = 2
+    MARSEILLE = 3
+    GRENOBLE = 4
+
 class Role(IntEnum):
     USER = 0
     ADMIN = 1
@@ -17,16 +23,16 @@ class Role(IntEnum):
 class User:
     id: Optional[int] = None
     firstname: str = ""
-    name: str = ""
-    region: str = ""
+    last_name: str = ""
+    region: Region = None
     username: str = ""
     email: str = ""
     role: Role = Role.USER
     blocked_at: Optional[str] = None
     
-    UPDATABLE_FIELD = ["firstname", "name", "region", "role"]
+    UPDATABLE_FIELD = ["firstname", "last_name", "region", "role"]
     SEARCHABLE_FIELD = {
-        1: "name",
+        1: "last_name",
         2: "firstname",
         3: "username",
         4: "email",
@@ -62,21 +68,23 @@ class User:
     def save(self):
         con = sqlite3.connect(DB_PATH)
         cur = con.cursor()
-        cur.execute("""
-            UPDATE users
-            SET firstname = ?, name = ?, region = ?, username = ?, email = ?, role = ?
-            WHERE id = ?
-        """, (
-            self.firstname,
-            self.name,
-            self.region,
-            self.username,
-            self.email,
-            int(self.role),
-            self.id
-        ))
-        con.commit()
-        con.close()
+        try:
+            cur.execute("""
+                UPDATE users
+                SET firstname = ?, last_name = ?, region = ?, username = ?, email = ?, role = ?
+                WHERE id = ?
+            """, (
+                self.firstname,
+                self.last_name,
+                self.region,
+                self.username,
+                self.email,
+                int(self.role),
+                self.id
+            ))
+            con.commit()
+        finally:
+            con.close()
 
     @staticmethod
     def login_admin(username: str, custom_message = "Invalid password, retry"):
@@ -122,36 +130,40 @@ class User:
             con.close()
     
     @classmethod
-    def create(cls, firstname: str, name: str, region: str, username: str, email: str, role: Role, password: str):
+    def create(cls, firstname: str, last_name: str, region: str, username: str, email: str, role: Role, password: str):
         con = sqlite3.connect(DB_PATH)
         cur = con.cursor()
         hashed_password = Util.encrypt_password(password)
         cur.execute("""
-            INSERT INTO users (firstname, name, region, username, email, role, password)
+            INSERT INTO users (firstname, last_name, region, username, email, role, password)
             VALUES (?, ?, ?, ?, ?, ?, ?)
-        """, (firstname, name, region, username, email, int(role), hashed_password))
+        """, (firstname, last_name, region, username, email, int(role), hashed_password))
         con.commit()
         con.close()
 
-    @staticmethod
-    def find(filters: dict):
+    def find(self,filters: dict):
         con = sqlite3.connect(DB_PATH)
         con.row_factory = sqlite3.Row
         cur = con.cursor()
         query = "SELECT * FROM users"
+        if self.role < int(Role.SUPER_ADMIN):
+            filters["region"] = self.region
+
         if filters:
             query += " WHERE " + " AND ".join([f"{key} LIKE ?" for key in filters.keys()])
-        cur.execute(query, [f"%{value}%" for value in filters.values()])
-        row = cur.fetchall()
-        con.close()
-        return row
+        try:
+            cur.execute(query, [f"%{value}%" for value in filters.values()])
+            row = cur.fetchall()
+            return row
+        finally:
+            con.close()
 
     @classmethod
     def from_row(cls, row):
         return cls(
             row["id"],
             row["firstname"],
-            row["name"],
+            row["last_name"],
             row["region"],
             row["username"],
             row["email"],
@@ -160,18 +172,20 @@ class User:
         )
     
     @staticmethod
-    def generate_username(firstname, name):
-        con = sqlite3.connect(DB_PATH)
-        con.row_factory = sqlite3.Row
-        cur = con.cursor()
-        cur.execute("""
-            SELECT COUNT(*) as count
-            FROM users
-            WHERE firstname LIKE ?
-                AND name LIKE ?
-        """, (firstname, name))
-        row = cur.fetchone()
-        con.close()
-        if row["count"] > 0:
-            return (firstname[0] + name + str(row["count"])).lower()
-        return (firstname[0] + name).lower()
+    def generate_username(firstname, last_name):
+        try:
+            con = sqlite3.connect(DB_PATH)
+            con.row_factory = sqlite3.Row
+            cur = con.cursor()
+            cur.execute("""
+                SELECT COUNT(*) as count
+                FROM users
+                WHERE firstname LIKE ?
+                    AND last_name LIKE ?
+            """, (firstname, last_name))
+            row = cur.fetchone()
+            if row["count"] > 0:
+                return (firstname[0] + last_name + str(row["count"])).lower()
+            return (firstname[0] + last_name).lower()
+        finally:
+            con.close()

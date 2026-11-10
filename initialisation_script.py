@@ -19,19 +19,19 @@ con = sqlite3.connect(DB_PATH)
 con.execute("""
 CREATE TABLE IF NOT EXISTS users(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL,
+    last_name TEXT NOT NULL,
     firstname TEXT NOT NULL,
     username TEXT NOT NULL UNIQUE,
     email TEXT NOT NULL UNIQUE,
-    region TEXT NOT NULL,
+    region INTEGER NOT NULL,
     password TEXT NOT NULL,
     blocked_at NUMERIC,
     role INTEGER NOT NULL DEFAULT 0
 )
 """)
 
-name = input("Insert the name of the superadmin:\n").strip().lower()
 firstname = input("Insert the firstname of the superadmin:\n").strip().lower()
+last_name = input("Insert the last name of the superadmin:\n").strip().lower()
 
 attemp_password = 0
 password = ""
@@ -51,14 +51,14 @@ if attemp_password == 3:
     os.remove(DB_PATH)
     sys.exit(0)
 
-username = firstname[0] + name
+username = firstname[0] + last_name
 try:
     con.execute("""
                 INSERT INTO users
-                (name, firstname, username, email, region, password, role)
+                (last_name, firstname, username, email, region, password, role)
                 VALUES (?,?,?,?,?,?,?)
     """,
-    (name.strip(),
+    (last_name.strip(),
     firstname.strip(),
     username,
     username + "@american-hosptial.intranet",
@@ -70,6 +70,6 @@ except Exception as e:
     con.close()
     os.remove(DB_PATH)
     sys.exit(0)
-print("User created\n")
+print(f"User created with username: {username}")
 con.commit()
 con.close()

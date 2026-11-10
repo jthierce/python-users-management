@@ -1,9 +1,8 @@
 import getpass
-from .user import Role, User
+from .user import Role, User, Region
 from .utils import Util
 
 class Display:
-
     @staticmethod
     def display_welcome():
         print("=" * 40)
@@ -34,7 +33,7 @@ class Display:
             print("No users found.\n")
             return
 
-        headers = ["Firstname", "Name", "Username", "Email", "Region", "Role"]
+        headers = ["Firstname", "LastName", "Username", "Email", "Region", "Role"]
 
         if with_index:
             headers = ["#"] + headers
@@ -45,7 +44,7 @@ class Display:
         for idx, u in enumerate(users, start=1):
             row = [
                 u["firstname"],
-                u["name"],
+                u["last_name"],
                 u["username"],
                 u["email"],
                 u["region"],
@@ -106,12 +105,33 @@ class Display:
         print("0) Exit")
 
     @staticmethod
+    def display_select_region():
+        for i, role in enumerate(
+            [r for r in Region],
+            start=1
+        ):
+            print(f"{i}) {role.name.title()}")
+        print("0) Exit")
+
+    @staticmethod
+    def ask_select_region():
+        Display.display_select_region()
+        valid_inputs = list(range(1, len(Region) + 1))
+        user_input = None
+
+        while not user_input in valid_inputs:
+            if not user_input is valid_inputs and valid_inputs:
+                print("Invalid input")
+            user_input = Util.to_int(input(f"[1-{len(Role) + 1}]").strip())
+        return user_input
+
+    @staticmethod
     def ask_create_user():
         print("\n--- CREATE USER ---")
         return {
             "firstname": input("Firstname: ").strip().lower(),
-            "name": input("Name: ").strip().lower(),
-            "region": input("Region: ").strip().lower(),
+            "last_name": input("Last Name: ").strip().lower(),
+            "region": Display.ask_select_region(),
             "password": getpass.getpass("Password (leave empty to generate a random one): ")
         }
 

@@ -35,10 +35,10 @@ class Menu:
                         data["password"] = Util.generate_password(12)
                         # Display the generated password to the user, don't put in production, it's just for testing
                         print(f"Generated password: {data['password']}")
-                    username = User.generate_username(data["firstname"], data["name"])
+                    username = User.generate_username(data["firstname"], data["last_name"])
                     data["email"] = Util.generate_email(username)
                     User.create(data["firstname"],
-                        data["name"],
+                        data["last_name"],
                         data["region"],
                         username,
                         data["email"],
@@ -71,8 +71,12 @@ class Menu:
         choice = Display.ask_enum_choice()
         if choice == 0:
             return
-        search = input("Search: ").strip().lower()
-        users = User.find({User.SEARCHABLE_FIELD[choice]: search})
+        if user.SEARCHABLE_FIELD[choice] == "region":
+            search = Display.ask_select_region()
+        else:
+            search = input("Search: ").strip().lower()
+        breakpoint()
+        users = user.find({User.SEARCHABLE_FIELD[choice]: search})
         if not users:
             print("No user found")
             return
@@ -104,8 +108,8 @@ class Menu:
             
     @staticmethod
     def update_user(user:User, updated_user: User):
-        Display.diplay_update_user()
         while True:
+            Display.diplay_update_user()
             match(Display.ask_update_user()):
                 case 0:
                     break
@@ -131,7 +135,7 @@ class Menu:
                     new_role = Menu.update_role_user(user, updated_user)
                     if not new_role == -1:
                         updated_user.role = Role(new_role)
-        updated_user.save()     
+        updated_user.save()
         return True
     
     @staticmethod
