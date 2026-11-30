@@ -47,7 +47,7 @@ class Display:
                 u["last_name"],
                 u["username"],
                 u["email"],
-                u["region"],
+                Region(u["region"]).name.title(),
                 Role(u["role"]).name.title()
             ]
 

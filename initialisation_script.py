@@ -62,7 +62,7 @@ try:
     firstname.strip(),
     username,
     username + "@american-hosptial.intranet",
-    'Paris',
+    1,
     Util.encrypt_password(password),
     int(Role.SUPER_ADMIN)))
 except Exception as e:
