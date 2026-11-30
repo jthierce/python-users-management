@@ -210,10 +210,10 @@ class User:
 
     @staticmethod
     def generate_username(firstname, last_name):
+        con = sqlite3.connect(DB_PATH)
+        con.row_factory = sqlite3.Row
+        cur = con.cursor()
         try:
-            con = sqlite3.connect(DB_PATH)
-            con.row_factory = sqlite3.Row
-            cur = con.cursor()
             cur.execute(
                 """
                 SELECT COUNT(*) as count
