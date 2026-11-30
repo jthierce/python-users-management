@@ -80,7 +80,8 @@ class Display:
     @staticmethod
     def display_user(user: User):
         Display.users_correct_display([user.__dict__])
-        print("1)Update,2)Delete,3)exit")
+        print("Choose an option :")
+        print("1)Update\n2)Delete\n3)exit")
 
     @staticmethod
     def diplay_update_user():
@@ -157,13 +158,13 @@ class Display:
         return user_input
 
     @staticmethod
-    def ask_user():
+    def ask_options_user():
         valid_inputs = list(range(1, 4))
         user_input = None
         while not user_input in valid_inputs:
             if not user_input is None:
                 print("Invalid input")
-            user_input = Util.to_int(input("[1-3]:").strip())
+            user_input = Util.to_int(input("[1-3] ").strip())
         return user_input
 
     @staticmethod
@@ -199,8 +200,6 @@ class Display:
             if not user_input is None:
                 print("Invalid input")
             user_input = Util.to_int(
-                input(
-                    f"Choose an option [{', '.join(map(str, valid_inputs))}]: "
-                ).strip()
+                input(f"Choose an option:\n[0-{len(User.SEARCHABLE_FIELD)}] ").strip()
             )
         return user_input or 0

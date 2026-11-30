@@ -91,7 +91,7 @@ class Menu:
     @staticmethod
     def user(user: User, selected_user: User):
         Display.display_user(selected_user)
-        choice = Display.ask_user()
+        choice = Display.ask_options_user()
 
         match choice:
             case 1:
