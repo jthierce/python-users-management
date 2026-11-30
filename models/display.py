@@ -97,15 +97,13 @@ class Display:
         print("0) Exit")
 
     @staticmethod
-    def display_select_region(display_exit: int = 1):
+    def display_select_region():
         for i, role in enumerate([r for r in Region], start=1):
             print(f"{i}) {role.name.title()}")
-        if display_exit:
-            print("0) Exit")
 
     @staticmethod
     def ask_select_region():
-        Display.display_select_region(0)
+        Display.display_select_region()
         valid_inputs = list(range(1, len(Region) + 1))
         user_input = None
 

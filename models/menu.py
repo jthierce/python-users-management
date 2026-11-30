@@ -148,14 +148,14 @@ class Menu:
                 case 3:
                     # si on a envie rajouter une constante qui permet de chosir des regions fix
                     # d'ailleurs on pourrait lock le choix des regions dans la db
-                    new_region = input("Insert the new region\n").strip().lower()
+                    new_region = Display.ask_select_region()
                     updated_user.region = new_region
                 case 4:
                     if user.role < Role.SUPER_ADMIN:
                         print("Unauthorized access")
                         continue
                     new_role = Menu.update_role_user(user, updated_user)
-                    if not new_role == -1:
+                    if new_role != -1:
                         updated_user.role = Role(new_role)
         updated_user.save()
         return True

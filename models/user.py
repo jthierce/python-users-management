@@ -1,8 +1,11 @@
 import datetime
 import getpass
 import sqlite3
+from collections.abc import Mapping
 from dataclasses import dataclass
 from enum import IntEnum
+from types import MappingProxyType
+from typing import Final
 
 from .utils import Util
 
@@ -27,20 +30,29 @@ class User:
     id: int | None = None
     firstname: str = ""
     last_name: str = ""
-    region: Region = None
+    region: int = 0
     username: str = ""
     email: str = ""
     role: Role = Role.USER
     blocked_at: str | None = None
 
-    UPDATABLE_FIELD = ["firstname", "last_name", "region", "role"]
-    SEARCHABLE_FIELD = {
-        1: "last_name",
-        2: "firstname",
-        3: "username",
-        4: "email",
-        5: "region",
-    }
+    UPDATABLE_FIELD: Final[frozenset[str]] = frozenset(
+        {
+            "firstname",
+            "last_name",
+            "region",
+            "role",
+        }
+    )
+    SEARCHABLE_FIELD: Final[Mapping[int, str]] = MappingProxyType(
+        {
+            1: "last_name",
+            2: "firstname",
+            3: "username",
+            4: "email",
+            5: "region",
+        }
+    )
 
     def list(self):
         if self.role < int(Role.ADMIN):
