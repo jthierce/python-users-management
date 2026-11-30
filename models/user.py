@@ -61,13 +61,15 @@ class User:
         con = sqlite3.connect(DB_PATH)
         con.row_factory = sqlite3.Row
         cur = con.cursor()
-        cur.execute("""
-            SELECT *
-            FROM users
-            ORDER BY username
-        """)
-        row = cur.fetchall()
-        con.close()
+        try:
+            cur.execute("""
+                SELECT *
+                FROM users
+                ORDER BY username
+            """)
+            row = cur.fetchall()
+        finally:
+            con.close()
         return row
 
     def delete(self):
