@@ -110,7 +110,7 @@ class Display:
         while not user_input in valid_inputs:
             if not user_input is valid_inputs and user_input != None:
                 print("Invalid input")
-            user_input = Util.to_int(input(f"[1-{len(Role) + 1}]").strip())
+            user_input = Util.to_int(input(f"[1-{len(Role) + 1}] ").strip())
         return user_input
 
     @staticmethod
@@ -132,19 +132,19 @@ class Display:
     @staticmethod
     def ask_main_menu(number_of_choice: int):
         valid_inputs = list(range(1, number_of_choice + 1))
-        print("Choose a options:")
+        print("Choose an option:")
         user_input = None
         while not user_input in valid_inputs:
             if not user_input is None:
                 print("Invalid input")
-            user_input = Util.to_int(input(f"[1-{number_of_choice}]").strip())
+            user_input = Util.to_int(input(f"[1-{number_of_choice}] ").strip())
         return user_input
 
     @staticmethod
     # a verifier
     def ask_select_users(users_number: int, is_last_page: bool = True):
         valid_inputs = list(map(str, range(users_number + 1)))
-        text = f"Choose users [1-{users_number}], 0 Exit"
+        text = f"Choose users in list [1-{users_number}]. Press 0 to Exit"
         if not is_last_page:
             text += ", (N) Next page"
             valid_inputs += ["n"]
