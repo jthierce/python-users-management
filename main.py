@@ -1,11 +1,12 @@
 import os
-from typing import Optional
-from models.user import User
+
 from models.display import Display
 from models.menu import Menu
+from models.user import User
 
 MAX_ATTEMPTS = 3
 DB_PATH = "db/Patient-First.db"
+
 
 def main():
     if not os.path.isfile(DB_PATH):
@@ -15,7 +16,7 @@ def main():
     Display.display_welcome()
 
     attempts = 0
-    user: Optional[User | int] = None
+    user: User | int | None = None
 
     # Bloc login admin
     while attempts < MAX_ATTEMPTS and user is None:
@@ -26,7 +27,9 @@ def main():
             attempts += 1
             remaining = MAX_ATTEMPTS - attempts
             if remaining > 0:
-                print(f"[ERROR] Login failed. {remaining} put the correct login or your account will be block .\n")
+                print(
+                    f"[ERROR] Login failed. {remaining} put the correct login or your account will be block .\n"
+                )
             else:
                 print("[SECURITY] Too many failed attempts. Access denied.\n")
                 return 0

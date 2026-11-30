@@ -1,6 +1,8 @@
 import getpass
-from .user import Role, User, Region
+
+from .user import Region, Role, User
 from .utils import Util
+
 
 class Display:
     @staticmethod
@@ -48,7 +50,7 @@ class Display:
                 u["username"],
                 u["email"],
                 Region(u["region"]).name.title(),
-                Role(u["role"]).name.title()
+                Role(u["role"]).name.title(),
             ]
 
             if with_index:
@@ -62,54 +64,41 @@ class Display:
         ]
 
         header_line = " | ".join(
-            str(headers[i]).ljust(col_widths[i])
-            for i in range(len(headers))
+            str(headers[i]).ljust(col_widths[i]) for i in range(len(headers))
         )
         print(header_line)
         print("-" * len(header_line))
 
         for row in rows:
-            print(
-                " | ".join(
-                    str(row[i]).ljust(col_widths[i])
-                    for i in range(len(row))
-                )
-            )
+            print(" | ".join(str(row[i]).ljust(col_widths[i]) for i in range(len(row))))
 
-              
     @staticmethod
     def display_users(users, page: int, total_pages: int):
         Display.users_correct_display(users, with_index=True)
         print(f"\nPage {page + 1} / {total_pages}")
-        
+
     @staticmethod
     def display_user(user: User):
         Display.users_correct_display([user.__dict__])
         print("1)Update,2)Delete,3)exit")
-    
+
     @staticmethod
     def diplay_update_user():
-        #Peut etre changer d'une autre facon comment c'est display
+        # Peut etre changer d'une autre facon comment c'est display
         text_to_display = ""
         for i, value in enumerate(User.UPDATABLE_FIELD):
             text_to_display += f"{i + 1}) {value}\n"
         print(text_to_display + "0) exit/save")
-    
+
     @staticmethod
     def display_role_user():
-        for i, role in enumerate(
-            [r for r in Role if r != Role.SUPER_ADMIN],
-            start=1
-        ):
+        for i, role in enumerate([r for r in Role if r != Role.SUPER_ADMIN], start=1):
             print(f"{i}) {role.name.title()}")
         print("0) Exit")
 
     @staticmethod
     def display_select_region(display_exit: int = 1):
-        for i, role in enumerate(
-            [r for r in Region],
-            start=1
-        ):
+        for i, role in enumerate([r for r in Region], start=1):
             print(f"{i}) {role.name.title()}")
         if display_exit:
             print("0) Exit")
@@ -133,7 +122,9 @@ class Display:
             "firstname": input("Firstname: ").strip().lower(),
             "last_name": input("Last Name: ").strip().lower(),
             "region": Display.ask_select_region(),
-            "password": getpass.getpass("Password (leave empty to generate a random one): ")
+            "password": getpass.getpass(
+                "Password (leave empty to generate a random one): "
+            ),
         }
 
     @staticmethod
@@ -154,7 +145,7 @@ class Display:
     @staticmethod
     # a verifier
     def ask_select_users(users_number: int, is_last_page: bool = True):
-        valid_inputs = list(map(str, range(0, users_number + 1)))
+        valid_inputs = list(map(str, range(users_number + 1)))
         text = f"Choose users [1-{users_number}], 0 Exit"
         if not is_last_page:
             text += ", (N) Next page"
@@ -166,7 +157,7 @@ class Display:
                 print("Invalid input")
             user_input = input().strip().lower()
         return user_input
-    
+
     @staticmethod
     def ask_user():
         valid_inputs = list(range(1, 4))
@@ -176,27 +167,27 @@ class Display:
                 print("Invalid input")
             user_input = Util.to_int(input("[1-3]:").strip())
         return user_input
-    
+
     @staticmethod
     def ask_update_user():
-        valid_inputs = list(range(0, len(User.UPDATABLE_FIELD) + 1))
+        valid_inputs = list(range(len(User.UPDATABLE_FIELD) + 1))
         user_input = None
         while not user_input in valid_inputs:
             if not user_input is None:
                 print("Invalid input")
             user_input = Util.to_int(input(f"[0-{len(User.UPDATABLE_FIELD)}]").strip())
         return user_input
-    
+
     @staticmethod
     def ask_role_user():
-        valid_inputs = list(range(0, len(Role)))
+        valid_inputs = list(range(len(Role)))
         user_input = None
         while not user_input in valid_inputs:
             if not user_input is None:
                 print("Invalid input")
             user_input = Util.to_int(input(f"[0-{len(Role) - 1}]").strip())
         return user_input - 1
-    
+
     @staticmethod
     def ask_enum_choice():
         valid_inputs = []
@@ -209,5 +200,9 @@ class Display:
         while not user_input in valid_inputs:
             if not user_input is None:
                 print("Invalid input")
-            user_input = Util.to_int(input(f"Choose an option [{', '.join(map(str, valid_inputs))}]: ").strip())
+            user_input = Util.to_int(
+                input(
+                    f"Choose an option [{', '.join(map(str, valid_inputs))}]: "
+                ).strip()
+            )
         return user_input or 0

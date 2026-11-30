@@ -1,10 +1,12 @@
-import sqlite3
 import getpass
 import os
+import sqlite3
+
 # Plus propre d'utiliser sys.exit dans un script que exit, aller voir de la doc si necessaire
 import sys
-from models.utils import Util
+
 from models.user import Role
+from models.utils import Util
 
 # Constante
 DB_PATH = "db/Patient-First.db"
@@ -35,7 +37,7 @@ last_name = input("Insert the last name of the superadmin:\n").strip().lower()
 
 attemp_password = 0
 password = ""
-while (attemp_password < 3):
+while attemp_password < 3:
     password = getpass.getpass("Insert password:\n").strip()
     confirm_password = getpass.getpass("Confirm the password:\n").strip()
     if password == confirm_password and len(password) >= 8:
@@ -53,18 +55,22 @@ if attemp_password == 3:
 
 username = firstname[0] + last_name
 try:
-    con.execute("""
+    con.execute(
+        """
                 INSERT INTO users
                 (last_name, firstname, username, email, region, password, role)
                 VALUES (?,?,?,?,?,?,?)
     """,
-    (last_name.strip(),
-    firstname.strip(),
-    username,
-    username + "@american-hosptial.intranet",
-    1,
-    Util.encrypt_password(password),
-    int(Role.SUPER_ADMIN)))
+        (
+            last_name.strip(),
+            firstname.strip(),
+            username,
+            username + "@american-hosptial.intranet",
+            1,
+            Util.encrypt_password(password),
+            int(Role.SUPER_ADMIN),
+        ),
+    )
 except Exception as e:
     print("Error in db:\n" + str(e))
     con.close()
