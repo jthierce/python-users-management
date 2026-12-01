@@ -38,8 +38,8 @@ last_name = input("Insert the last name of the superadmin:\n").strip().lower()
 attemp_password = 0
 password = ""
 while attemp_password < 3:
-    password = getpass.getpass("Insert password:\n").strip()
-    confirm_password = getpass.getpass("Confirm the password:\n").strip()
+    password = getpass.getpass("Insert password:\n", echo_char="*").strip()
+    confirm_password = getpass.getpass("Confirm the password:\n", echo_char="*").strip()
     if password == confirm_password and len(password) >= 8:
         break
     else:

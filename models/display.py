@@ -122,7 +122,7 @@ class Display:
             "last_name": input("Last Name: ").strip().lower(),
             "region": Display.ask_select_region(),
             "password": getpass.getpass(
-                "Password (leave empty to generate a random one): "
+                "Password (leave empty to generate a random one): ", echo_char="*"
             ),
         }
 

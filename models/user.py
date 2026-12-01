@@ -136,7 +136,7 @@ class User:
                 return None
             same_password = None
             for _ in range(3):
-                password = getpass.getpass("Password:\n")
+                password = getpass.getpass("Password:\n", echo_char="*")
                 same_password = Util.check_password(password, row["password"])
                 if not same_password:
                     print(custom_message)
