@@ -135,12 +135,12 @@ class Menu:
                     new_firstname = input("Insert the new firstname\n").strip().lower()
                     updated_user.firstname = new_firstname
                     updated_user.username = User.generate_username(
-                        new_firstname, updated_user.firstname
+                        new_firstname, updated_user.last_name
                     )
                     updated_user.email = Util.generate_email(updated_user.username)
                 case 2:
-                    new_name = input("Insert the new name\n").strip().lower()
-                    updated_user.firstname = new_name
+                    new_name = input("Insert the new last name\n").strip().lower()
+                    updated_user.last_name = new_name
                     updated_user.username = User.generate_username(
                         updated_user.firstname, new_name
                     )

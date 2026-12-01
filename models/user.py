@@ -39,13 +39,11 @@ class User:
     role: Role = Role.USER
     blocked_at: str | None = None
 
-    UPDATABLE_FIELD: Final[frozenset[str]] = frozenset(
-        {
-            "firstname",
-            "last_name",
-            "region",
-            "role",
-        }
+    UPDATABLE_FIELD: Final[tuple[str, ...]] = (
+        "firstname",
+        "last_name",
+        "region",
+        "role",
     )
     SEARCHABLE_FIELD: Final[Mapping[int, str]] = MappingProxyType(
         {
