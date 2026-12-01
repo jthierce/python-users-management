@@ -1,6 +1,7 @@
 import hashlib
 import random
 import string
+import unicodedata
 
 
 class Util:
@@ -22,8 +23,15 @@ class Util:
         return f"{username}@american-hosptial.intranet"
 
     @staticmethod
+    # Force int type
     def to_int(value):
         try:
             return int(value)
         except ValueError:
             return False
+
+    @staticmethod
+    def remove_accents(text):
+        text = unicodedata.normalize("NFKD", text)
+        clean_text = "".join([c for c in text if not unicodedata.combining(c)])
+        return clean_text

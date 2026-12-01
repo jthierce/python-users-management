@@ -12,6 +12,7 @@ from .utils import Util
 DB_PATH = "db/Patient-First.db"
 
 
+# Ineger attribution to the region
 class Region(IntEnum):
     PARIS = 1
     RENNES = 2
@@ -19,6 +20,7 @@ class Region(IntEnum):
     GRENOBLE = 4
 
 
+# Integer attribution to the role
 class Role(IntEnum):
     USER = 0
     ADMIN = 1
@@ -26,6 +28,7 @@ class Role(IntEnum):
 
 
 @dataclass
+# Definition of the user class
 class User:
     id: int | None = None
     firstname: str = ""
@@ -36,13 +39,11 @@ class User:
     role: Role = Role.USER
     blocked_at: str | None = None
 
-    UPDATABLE_FIELD: Final[frozenset[str]] = frozenset(
-        {
-            "firstname",
-            "last_name",
-            "region",
-            "role",
-        }
+    UPDATABLE_FIELD: Final[tuple[str, ...]] = (
+        "firstname",
+        "last_name",
+        "region",
+        "role",
     )
     SEARCHABLE_FIELD: Final[Mapping[int, str]] = MappingProxyType(
         {
@@ -54,6 +55,7 @@ class User:
         }
     )
 
+    # List all users by username
     def list(self):
         if self.role < int(Role.ADMIN):
             print("Unhautorized access")
@@ -72,6 +74,7 @@ class User:
             con.close()
         return row
 
+    # Delete user by selecting his ID
     def delete(self):
         con = sqlite3.connect(DB_PATH)
         cur = con.cursor()
@@ -85,6 +88,7 @@ class User:
         con.commit()
         con.close()
 
+    # Save the database
     def save(self):
         con = sqlite3.connect(DB_PATH)
         cur = con.cursor()
@@ -110,6 +114,7 @@ class User:
             con.close()
 
     @staticmethod
+    # Admin login with username and password
     def login_admin(username: str, custom_message="Invalid password, retry"):
         limit_time = datetime.datetime.now() - datetime.timedelta(hours=8)
         con = sqlite3.connect(DB_PATH)
@@ -136,7 +141,7 @@ class User:
                 return None
             same_password = None
             for _ in range(3):
-                password = getpass.getpass("Password:\n")
+                password = getpass.getpass("Password:\n", echo_char="*")
                 same_password = Util.check_password(password, row["password"])
                 if not same_password:
                     print(custom_message)
@@ -155,6 +160,7 @@ class User:
             con.close()
 
     @classmethod
+    # Insert a new user to the database
     def create(
         cls,
         firstname: str,
@@ -178,6 +184,7 @@ class User:
         con.commit()
         con.close()
 
+    # Find a user in the database with filters
     def find(self, filters: dict):
         con = sqlite3.connect(DB_PATH)
         con.row_factory = sqlite3.Row
@@ -196,6 +203,7 @@ class User:
             con.close()
 
     @classmethod
+    # Create an object User from a line in the table
     def from_row(cls, row):
         return cls(
             row["id"],
@@ -209,6 +217,7 @@ class User:
         )
 
     @staticmethod
+    # Generate an username with combination with the first letter of the firstname and the entire name
     def generate_username(firstname, last_name):
         con = sqlite3.connect(DB_PATH)
         con.row_factory = sqlite3.Row
@@ -225,7 +234,13 @@ class User:
             )
             row = cur.fetchone()
             if row["count"] > 0:
-                return (firstname[0] + last_name + str(row["count"])).lower()
-            return (firstname[0] + last_name).lower()
+                return (
+                    Util.remove_accents(firstname[0])
+                    + Util.remove_accents(last_name)
+                    + str(row["count"])
+                ).lower()
+            return (
+                Util.remove_accents(firstname[0]) + Util.remove_accents(last_name)
+            ).lower()
         finally:
             con.close()
