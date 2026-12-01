@@ -2,17 +2,18 @@ import getpass
 import os
 import sqlite3
 
-# Plus propre d'utiliser sys.exit dans un script que exit, aller voir de la doc si necessaire
+# CLeaner to use sys.exit than exit
 import sys
 
 from models.user import Role
 from models.utils import Util
 
-# Constante
+# Constant
 DB_PATH = "db/Patient-First.db"
 
 os.makedirs("db", exist_ok=True)
 
+# Check if database already exist
 if os.path.isfile(DB_PATH):
     print("The db already exist pls delete if you want to restart the process")
     sys.exit(0)
@@ -46,13 +47,14 @@ while attemp_password < 3:
         attemp_password += 1
         print("Incorrect same password, or length too short")
 
-# Gestion d'erreur sur le mot de passe du super admin
+# Error management with the super admin password
 if attemp_password == 3:
     print("Attemp to create password expired, script failed relaunch it\n")
     con.close()
     os.remove(DB_PATH)
     sys.exit(0)
 
+# Add the user to the database
 username = firstname[0] + last_name
 try:
     con.execute(
