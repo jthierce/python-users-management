@@ -225,7 +225,13 @@ class User:
             )
             row = cur.fetchone()
             if row["count"] > 0:
-                return (firstname[0] + last_name + str(row["count"])).lower()
-            return (firstname[0] + last_name).lower()
+                return (
+                    Util.remove_accents(firstname[0])
+                    + Util.remove_accents(last_name)
+                    + str(row["count"])
+                ).lower()
+            return (
+                Util.remove_accents(firstname[0]) + Util.remove_accents(last_name)
+            ).lower()
         finally:
             con.close()
