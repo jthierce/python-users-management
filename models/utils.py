@@ -23,6 +23,7 @@ class Util:
         return f"{username}@american-hosptial.intranet"
 
     @staticmethod
+    # Force int type
     def to_int(value):
         try:
             return int(value)
