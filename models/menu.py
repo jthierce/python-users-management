@@ -58,6 +58,7 @@ class Menu:
                     return True
 
     @staticmethod
+    # Display and allow to select an user
     def list_users(user: User, users_list: list[User]):
         chunks = [users_list[i : i + 9] for i in range(0, len(users_list), 9)]
         for i, value in enumerate(chunks):
@@ -73,6 +74,7 @@ class Menu:
                     continue
 
     @staticmethod
+    # find users with different filters
     def find_user(user: User):
         print("\n--- FIND USER ---")
         choice = Display.ask_enum_choice()
@@ -89,6 +91,7 @@ class Menu:
         Menu.list_users(user, users)
 
     @staticmethod
+    # Allow actions on the selected user
     def user(user: User, selected_user: User):
         Display.display_user(selected_user)
         choice = Display.ask_options_user()
@@ -125,6 +128,7 @@ class Menu:
                 return True
 
     @staticmethod
+    # Admin can update the selected user with differents parameters
     def update_user(user: User, updated_user: User):
         while True:
             Display.diplay_update_user()
@@ -154,14 +158,15 @@ class Menu:
                     if user.role < Role.SUPER_ADMIN:
                         print("Unauthorized access")
                         continue
-                    new_role = Menu.update_role_user(user, updated_user)
+                    new_role = Menu.update_role_user()
                     if new_role != -1:
                         updated_user.role = Role(new_role)
         updated_user.save()
         return True
 
     @staticmethod
-    def update_role_user(user: User, updated_user: User):
+    # Allow admin to update the user's role
+    def update_role_user():
         Display.display_role_user()
         new_role = Display.ask_role_user()
         if new_role == -1:
