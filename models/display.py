@@ -84,7 +84,7 @@ class Display:
     def display_user(user: User):
         Display.users_correct_display([user.__dict__])
         print("Choose an option :")
-        print("1)Update\n2)Delete\n3)exit")
+        print("1)Update\n2)Delete\n3)Exit")
 
     @staticmethod
     def diplay_update_user():
