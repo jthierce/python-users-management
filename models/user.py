@@ -223,8 +223,10 @@ class User:
         con.row_factory = sqlite3.Row
         cur = con.cursor()
         tmp_username = (
-            Util.remove_accents(firstname[0]) + Util.remove_accents(last_name)
-        ).lower()
+            (Util.remove_accents(firstname[0]) + Util.remove_accents(last_name))
+            .lower()
+            .replace(" ", "")
+        )
         username = tmp_username
         username_choosed = False
         i = 0
