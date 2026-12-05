@@ -64,7 +64,7 @@ try:
         sys.exit(0)
 
     # Add the user to the database
-    username = firstname[0] + last_name
+    username = Util.remove_accents(firstname[0]) + Util.remove_accents(last_name)
 
     con.execute(
         """

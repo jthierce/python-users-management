@@ -18,7 +18,7 @@ class Display:
 
     @staticmethod
     def welcome_user(firstname):
-        print(f"\nWelcome {firstname} \n")
+        print(f"\nWelcome {firstname.title()} \n")
 
     @staticmethod
     def display_menu():
@@ -46,8 +46,8 @@ class Display:
         rows = []
         for idx, u in enumerate(users, start=1):
             row = [
-                u["firstname"],
-                u["last_name"],
+                u["firstname"].title(),
+                u["last_name"].title(),
                 u["username"],
                 u["email"],
                 Region(u["region"]).name.title(),
