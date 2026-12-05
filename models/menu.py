@@ -136,22 +136,22 @@ class Menu:
                 case 0:
                     break
                 case 1:
-                    new_firstname = input("Insert the new firstname\n").strip().lower()
+                    new_firstname = Display.ask_firstname()
+                    if new_firstname != updated_user.firstname:
+                        updated_user.username = User.generate_username(
+                            new_firstname, updated_user.last_name
+                        )
+                        updated_user.email = Util.generate_email(updated_user.username)
                     updated_user.firstname = new_firstname
-                    updated_user.username = User.generate_username(
-                        new_firstname, updated_user.last_name
-                    )
-                    updated_user.email = Util.generate_email(updated_user.username)
                 case 2:
-                    new_name = input("Insert the new last name\n").strip().lower()
+                    new_name = Display.ask_lastname()
+                    if new_name != updated_user.last_name:
+                        updated_user.username = User.generate_username(
+                            updated_user.firstname, new_name
+                        )
+                        updated_user.email = Util.generate_email(updated_user.username)
                     updated_user.last_name = new_name
-                    updated_user.username = User.generate_username(
-                        updated_user.firstname, new_name
-                    )
-                    updated_user.email = Util.generate_email(updated_user.username)
                 case 3:
-                    # si on a envie rajouter une constante qui permet de chosir des regions fix
-                    # d'ailleurs on pourrait lock le choix des regions dans la db
                     new_region = Display.ask_select_region()
                     updated_user.region = new_region
                 case 4:

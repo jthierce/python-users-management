@@ -121,12 +121,28 @@ class Display:
         return user_input
 
     @staticmethod
+    def ask_firstname():
+        while True:
+            firstname = input("Firstname: ").strip().lower()
+            if firstname:
+                return firstname
+            print("Firstname cannot be empty.")
+
+    @staticmethod
+    def ask_lastname():
+        while True:
+            lastname = input("Last name: ").strip().lower()
+            if lastname:
+                return lastname
+            print("Last name cannot be empty.")
+
+    @staticmethod
     # Create a user
     def ask_create_user():
         print("\n--- CREATE USER ---")
         return {
-            "firstname": input("Firstname: ").strip().lower(),
-            "last_name": input("Last Name: ").strip().lower(),
+            "firstname": Display.ask_firstname(),
+            "last_name": Display.ask_lastname(),
             "region": Display.ask_select_region(),
             "password": getpass.getpass(
                 "Password (leave empty to generate a random one): ", echo_char="*"

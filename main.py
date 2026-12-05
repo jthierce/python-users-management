@@ -1,4 +1,5 @@
 import os
+import sys
 
 from models.display import Display
 from models.menu import Menu
@@ -9,6 +10,11 @@ DB_PATH = "db/Patient-First.db"
 
 
 def main():
+    if sys.version_info < (3, 14):
+        raise SystemExit(
+            "Version de python trop faible, nécessite python 3.14 ou au dessus"
+        )
+
     if not os.path.isfile(DB_PATH):
         print("The db doesn't exist, pls launch initialisation.py before")
         return 0

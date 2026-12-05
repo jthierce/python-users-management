@@ -222,25 +222,28 @@ class User:
         con = sqlite3.connect(DB_PATH)
         con.row_factory = sqlite3.Row
         cur = con.cursor()
+        tmp_username = (
+            Util.remove_accents(firstname[0]) + Util.remove_accents(last_name)
+        ).lower()
+        username = tmp_username
+        username_choosed = False
+        i = 0
         try:
-            cur.execute(
-                """
-                SELECT COUNT(*) as count
-                FROM users
-                WHERE firstname LIKE ?
-                    AND last_name LIKE ?
-            """,
-                (firstname, last_name),
-            )
-            row = cur.fetchone()
-            if row["count"] > 0:
-                return (
-                    Util.remove_accents(firstname[0])
-                    + Util.remove_accents(last_name)
-                    + str(row["count"])
-                ).lower()
-            return (
-                Util.remove_accents(firstname[0]) + Util.remove_accents(last_name)
-            ).lower()
+            while not username_choosed:
+                cur.execute(
+                    """
+                    SELECT COUNT(*) as count
+                    FROM users
+                    WHERE username = ?
+                """,
+                    (username,),
+                )
+                row = cur.fetchone()
+                if row["count"] == 0:
+                    username_choosed = True
+                else:
+                    i += 1
+                    username = tmp_username + str(i)
+            return username
         finally:
             con.close()
