@@ -35,3 +35,8 @@ class Util:
         text = unicodedata.normalize("NFKD", text)
         clean_text = "".join([c for c in text if not unicodedata.combining(c)])
         return clean_text
+
+    @staticmethod
+    def username_base(firstname: str, last_name: str):
+        base = Util.remove_accents(firstname[0] + last_name).lower()
+        return "".join(base.split())

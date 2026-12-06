@@ -64,11 +64,22 @@ class User:
         con.row_factory = sqlite3.Row
         cur = con.cursor()
         try:
-            cur.execute("""
-                SELECT *
-                FROM users
-                ORDER BY username
-            """)
+            if self.role == Role.SUPER_ADMIN:
+                cur.execute("""
+                    SELECT *
+                    FROM users
+                    ORDER BY username
+                """)
+            else:
+                cur.execute(
+                    """
+                    SELECT *
+                    FROM users
+                    WHERE region = ?
+                    ORDER BY username
+                """,
+                    (self.region,),
+                )
             row = cur.fetchall()
         finally:
             con.close()
@@ -78,15 +89,19 @@ class User:
     def delete(self):
         con = sqlite3.connect(DB_PATH)
         cur = con.cursor()
-        cur.execute(
-            """
-            DELETE FROM users
-            WHERE id = ?
-        """,
-            (self.id,),
-        )
-        con.commit()
-        con.close()
+        try:
+            cur.execute(
+                """
+                DELETE FROM users
+                WHERE id = ?
+            """,
+                (self.id,),
+            )
+            deleted = cur.rowcount == 1
+            con.commit()
+            return deleted
+        finally:
+            con.close()
 
     # Save the database
     def save(self):

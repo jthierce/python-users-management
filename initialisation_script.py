@@ -46,10 +46,8 @@ try:
     attemp_password = 0
     password = ""
     while attemp_password < 3:
-        password = getpass.getpass("Insert password:\n", echo_char="*").strip()
-        confirm_password = getpass.getpass(
-            "Confirm the password:\n", echo_char="*"
-        ).strip()
+        password = getpass.getpass("Insert password:\n", echo_char="*")
+        confirm_password = getpass.getpass("Confirm the password:\n", echo_char="*")
         if password == confirm_password and len(password) >= 8:
             break
         else:

@@ -33,7 +33,7 @@ class Menu:
                 case MenuType.FIND_USER.value:
                     Menu.find_user(user)
                 case MenuType.CREATED_USER.value:
-                    data = Display.ask_create_user()
+                    data = Display.ask_create_user(user)
                     # Get the password from the user and generate a random one if the user doesn't want to set a password
                     if not data["password"]:
                         data["password"] = Util.generate_password(12)
@@ -77,7 +77,7 @@ class Menu:
     # find users with different filters
     def find_user(user: User):
         print("\n--- FIND USER ---")
-        choice = Display.ask_enum_choice()
+        choice = Display.ask_enum_choice(user)
         if choice == 0:
             return
         if user.SEARCHABLE_FIELD[choice] == "region":
@@ -106,13 +106,7 @@ class Menu:
                     .lower()
                 )
                 if confirm.lower() == "y":
-                    if (
-                        selected_user.role == Role.SUPER_ADMIN
-                        and user.role != Role.SUPER_ADMIN
-                    ) or (
-                        selected_user.role == Role.SUPER_ADMIN
-                        and user.id == selected_user.id
-                    ):
+                    if selected_user.role == Role.SUPER_ADMIN:
                         print("You are not authorized to delete a super admin user.")
                         return True
                     if (
@@ -121,8 +115,18 @@ class Menu:
                     ):
                         print("You are not authorized to delete an admin user.")
                         return True
-                    selected_user.delete()
-                    print("User deleted successfully")
+                    if (
+                        user.role != Role.SUPER_ADMIN
+                        and user.region != selected_user.region
+                    ):
+                        print(
+                            "You are not authorized to delete a user different from your region."
+                        )
+                        return True
+                    if selected_user.delete():
+                        print("User deleted successfully")
+                    else:
+                        print("This account no longer exists.")
                 return True
             case 3:
                 return True
@@ -130,14 +134,21 @@ class Menu:
     @staticmethod
     # Admin can update the selected user with differents parameters
     def update_user(user: User, updated_user: User):
+        if user.role == Role.ADMIN and user.region != updated_user.region:
+            print(
+                "You can't update this user, ask the Super Admin or admin with the same region to update it."
+            )
+            return False
         while True:
-            Display.diplay_update_user()
-            match Display.ask_update_user():
+            Display.diplay_update_user(user)
+            match Display.ask_update_user(user):
                 case 0:
                     break
                 case 1:
                     new_firstname = Display.ask_firstname()
-                    if new_firstname != updated_user.firstname:
+                    if Util.remove_accents(new_firstname[0]) != Util.remove_accents(
+                        updated_user.firstname[0]
+                    ):
                         updated_user.username = User.generate_username(
                             new_firstname, updated_user.last_name
                         )
@@ -145,16 +156,23 @@ class Menu:
                     updated_user.firstname = new_firstname
                 case 2:
                     new_name = Display.ask_lastname()
-                    if new_name != updated_user.last_name:
+                    if Util.remove_accents(new_name).replace(
+                        " ", ""
+                    ) != Util.remove_accents(updated_user.last_name).replace(" ", ""):
                         updated_user.username = User.generate_username(
                             updated_user.firstname, new_name
                         )
                         updated_user.email = Util.generate_email(updated_user.username)
                     updated_user.last_name = new_name
-                case 3:
+                case 3 if user.role == Role.SUPER_ADMIN:
                     new_region = Display.ask_select_region()
                     updated_user.region = new_region
-                case 4:
+                case 4 if user.role == Role.SUPER_ADMIN:
+                    if updated_user.role == Role.SUPER_ADMIN:
+                        print(
+                            "You can't modify role of Super Admin in application, use the DB directly."
+                        )
+                        continue
                     if user.role < Role.SUPER_ADMIN:
                         print("Unauthorized access")
                         continue
