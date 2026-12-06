@@ -224,7 +224,7 @@ class Display:
         return user_input - 1
 
     @staticmethod
-    # CHeck user's input with the filters in search mode
+    # Check user's input with the filters in search mode
     def ask_enum_choice(user: User):
         valid_inputs = []
         fields = {
