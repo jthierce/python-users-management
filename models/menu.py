@@ -78,7 +78,7 @@ class Menu:
     def find_user(user: User):
         print("\n--- FIND USER ---")
         choice = Display.ask_enum_choice(user)
-        if choice == 0:
+        if choice == 0 or choice is None:
             return
         if user.SEARCHABLE_FIELD[choice] == "region":
             search = Display.ask_select_region()
