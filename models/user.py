@@ -12,7 +12,7 @@ from .utils import Util
 DB_PATH = "db/Patient-First.db"
 
 
-# Ineger attribution to the region
+# Integer attribution to the region
 class Region(IntEnum):
     PARIS = 1
     RENNES = 2
@@ -103,7 +103,7 @@ class User:
         finally:
             con.close()
 
-    # Save the database
+    # Save user to the database
     def save(self):
         con = sqlite3.connect(DB_PATH)
         cur = con.cursor()
@@ -232,7 +232,7 @@ class User:
         )
 
     @staticmethod
-    # Generate an username with combination with the first letter of the firstname and the entire name
+    # Generate an username with combination of the first letter of the firstname and the last name, if already exists add a number
     def generate_username(firstname, last_name):
         con = sqlite3.connect(DB_PATH)
         con.row_factory = sqlite3.Row

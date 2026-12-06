@@ -2,7 +2,7 @@ import getpass
 import os
 import sqlite3
 
-# CLeaner to use sys.exit than exit
+# Cleaner to use sys.exit than exit
 import sys
 
 from models.display import Display

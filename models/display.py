@@ -80,13 +80,14 @@ class Display:
         print(f"\nPage {page + 1} / {total_pages}")
 
     @staticmethod
-    # Display otpions to update user
+    # Display options to update user
     def display_user(user: User):
         Display.users_correct_display([user.__dict__])
         print("Choose an option :")
         print("1)Update\n2)Delete\n3)Exit")
 
     @staticmethod
+    # Display a menu for the update function
     def diplay_update_user(user):
         fields = list(User.UPDATABLE_FIELD)
         if user.role != Role.SUPER_ADMIN:
@@ -171,7 +172,7 @@ class Display:
         return user_input
 
     @staticmethod
-    # a verifier
+    # Display users for selection
     def ask_select_users(users_number: int, is_last_page: bool = True):
         valid_inputs = list(map(str, range(users_number + 1)))
         text = f"Choose users in list [1-{users_number}]. Press 0 to Exit"

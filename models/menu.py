@@ -5,6 +5,7 @@ from .user import Role, User
 from .utils import Util
 
 
+# All menu use by the application
 class MenuType(IntEnum):
     MAIN_MENU = 0
     LIST_USERS = 1
@@ -12,16 +13,9 @@ class MenuType(IntEnum):
     CREATED_USER = 3
 
 
-class MenuSelection:
-    def __init__(self, menu: MenuType):
-        self.menu = menu
-
-    def change(self, new_menu: MenuType):
-        self.menu = new_menu
-
-
 class Menu:
     @staticmethod
+    # Main menu which list default options
     def main_menu(user: User):
         while True:
             Display.display_menu()
