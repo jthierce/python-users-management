@@ -1,15 +1,21 @@
 name: Hello
-
 on: push
-
 jobs:
   bonjour:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - name: Dire bonjour
         run: echo "Bonjour depuis le runner"
-
       - name: Lister les fichiers
         run: ls -la ./
+      - name: Connexion au serveur
+        env:
+          APP_USER: ${{ vars.DEFAULT_USER }}
+          PASSWORD: ${{ secrets.PASSWD_USER }}
+        run: |
+          echo "ssh $APP_USER@srv-prod-01 (lancé par $GITHUB_ACTOR, run n°$GITHUB_RUN_NUMBER)"
+          echo "Mot de passe : $PASSWD_USER"
+          echo "Longueur du mot de passe : ${#PASSWD_USER} caractères"
+          echo "Diagnostic : c'est le DNS."
+ 
