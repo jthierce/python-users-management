@@ -1,0 +1,15 @@
+name: Hello
+
+on: push
+
+jobs:
+  bonjour:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Dire bonjour
+        run: echo "Bonjour depuis le runner"
+
+      - name: Lister les fichiers
+        run: ls -la site/
