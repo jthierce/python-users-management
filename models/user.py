@@ -12,7 +12,6 @@ from .utils import Util
 DB_PATH = "db/Patient-First.db"
 
 
-# Integer attribution to the region
 class Region(IntEnum):
     PARIS = 1
     RENNES = 2
@@ -20,7 +19,6 @@ class Region(IntEnum):
     GRENOBLE = 4
 
 
-# Integer attribution to the role
 class Role(IntEnum):
     USER = 0
     ADMIN = 1
@@ -28,7 +26,6 @@ class Role(IntEnum):
 
 
 @dataclass
-# Definition of the user class
 class User:
     id: int | None = None
     firstname: str = ""
@@ -55,7 +52,6 @@ class User:
         }
     )
 
-    # List all users by username
     def list(self):
         if self.role < int(Role.ADMIN):
             print("Unhautorized access")
@@ -85,7 +81,6 @@ class User:
             con.close()
         return row
 
-    # Delete user by selecting his ID
     def delete(self):
         con = sqlite3.connect(DB_PATH)
         cur = con.cursor()
@@ -103,7 +98,6 @@ class User:
         finally:
             con.close()
 
-    # Save user to the database
     def save(self):
         con = sqlite3.connect(DB_PATH)
         cur = con.cursor()
@@ -129,7 +123,6 @@ class User:
             con.close()
 
     @staticmethod
-    # Admin login with username and password
     def login_admin(username: str, custom_message="Invalid password, retry"):
         limit_time = datetime.datetime.now() - datetime.timedelta(hours=8)
         con = sqlite3.connect(DB_PATH)
@@ -175,7 +168,6 @@ class User:
             con.close()
 
     @classmethod
-    # Insert a new user to the database
     def create(
         cls,
         firstname: str,
@@ -199,7 +191,6 @@ class User:
         con.commit()
         con.close()
 
-    # Find a user in the database with filters
     def find(self, filters: dict):
         con = sqlite3.connect(DB_PATH)
         con.row_factory = sqlite3.Row
@@ -218,7 +209,6 @@ class User:
             con.close()
 
     @classmethod
-    # Create an object User from a line in the table
     def from_row(cls, row):
         return cls(
             row["id"],
@@ -232,7 +222,6 @@ class User:
         )
 
     @staticmethod
-    # Generate an username with combination of the first letter of the firstname and the last name, if already exists add a number
     def generate_username(firstname, last_name):
         con = sqlite3.connect(DB_PATH)
         con.row_factory = sqlite3.Row

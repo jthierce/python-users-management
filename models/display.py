@@ -29,7 +29,6 @@ class Display:
         print("4. Exit")
 
     @staticmethod
-    # Display users as an aligned table, like an SQL query result
     def users_correct_display(users: list[dict], with_index: bool = False):
         if not users:
             print("\n--- USERS LIST ---")
@@ -74,20 +73,17 @@ class Display:
             print(" | ".join(str(row[i]).ljust(col_widths[i]) for i in range(len(row))))
 
     @staticmethod
-    # Paginate the display
     def display_users(users, page: int, total_pages: int):
         Display.users_correct_display(users, with_index=True)
         print(f"\nPage {page + 1} / {total_pages}")
 
     @staticmethod
-    # Display options to update user
     def display_user(user: User):
         Display.users_correct_display([user.__dict__])
         print("Choose an option :")
         print("1)Update\n2)Delete\n3)Exit")
 
     @staticmethod
-    # Display a menu for the update function
     def diplay_update_user(user):
         fields = list(User.UPDATABLE_FIELD)
         if user.role != Role.SUPER_ADMIN:
@@ -99,20 +95,17 @@ class Display:
         print(text_to_display + "0) exit/save")
 
     @staticmethod
-    # Display role for users
     def display_role_user():
         for i, role in enumerate([r for r in Role if r != Role.SUPER_ADMIN], start=1):
             print(f"{i}) {role.name.title()}")
         print("0) Exit")
 
     @staticmethod
-    # Display the list of regions
     def display_select_region():
         for i, role in enumerate([r for r in Region], start=1):
             print(f"{i}) {role.name.title()}")
 
     @staticmethod
-    # Admin choose a region for the user
     def ask_select_region():
         Display.display_select_region()
         valid_inputs = list(range(1, len(Region) + 1))
@@ -141,7 +134,6 @@ class Display:
             print("Last name cannot be empty.")
 
     @staticmethod
-    # Create a user
     def ask_create_user(user: User):
         print("\n--- CREATE USER ---")
         return {
@@ -160,7 +152,6 @@ class Display:
         print("User created successfully\n")
 
     @staticmethod
-    # Generic function to display choice for the user using the program
     def ask_main_menu(number_of_choice: int):
         valid_inputs = list(range(1, number_of_choice + 1))
         print("Choose an option:")
@@ -172,7 +163,6 @@ class Display:
         return user_input
 
     @staticmethod
-    # Display users for selection
     def ask_select_users(users_number: int, is_last_page: bool = True):
         valid_inputs = list(map(str, range(users_number + 1)))
         text = f"Choose users in list [1-{users_number}]. Press 0 to Exit"
@@ -188,7 +178,6 @@ class Display:
         return user_input
 
     @staticmethod
-    # Check user's input
     def ask_options_user():
         valid_inputs = list(range(1, 4))
         user_input = None
@@ -199,7 +188,6 @@ class Display:
         return user_input
 
     @staticmethod
-    # Check user's input
     def ask_update_user(user: User):
         fields = list(User.UPDATABLE_FIELD)
         if user.role != Role.SUPER_ADMIN:
@@ -214,7 +202,6 @@ class Display:
         return user_input
 
     @staticmethod
-    # Check user's input
     def ask_role_user():
         valid_inputs = list(range(len(Role)))
         user_input = None
@@ -225,7 +212,6 @@ class Display:
         return user_input - 1
 
     @staticmethod
-    # Check user's input with the filters in search mode
     def ask_enum_choice(user: User):
         valid_inputs = []
         fields = {

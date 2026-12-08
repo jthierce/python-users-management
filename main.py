@@ -24,7 +24,6 @@ def main():
     attempts = 0
     user: User | int | None = None
 
-    # Block login admin
     while attempts < MAX_ATTEMPTS and user is None:
         username = Display.ask_login()
         user = User.login_admin(username)

@@ -5,7 +5,6 @@ from .user import Role, User
 from .utils import Util
 
 
-# All menu use by the application
 class MenuType(IntEnum):
     MAIN_MENU = 0
     LIST_USERS = 1
@@ -15,7 +14,6 @@ class MenuType(IntEnum):
 
 class Menu:
     @staticmethod
-    # Main menu which list default options
     def main_menu(user: User):
         while True:
             Display.display_menu()
@@ -28,10 +26,8 @@ class Menu:
                     Menu.find_user(user)
                 case MenuType.CREATED_USER.value:
                     data = Display.ask_create_user(user)
-                    # Get the password from the user and generate a random one if the user doesn't want to set a password
                     if not data["password"]:
                         data["password"] = Util.generate_password(12)
-                        # Display the generated password to the user, don't put in production, it's just for testing
                         print(f"Generated password: {data['password']}")
                     username = User.generate_username(
                         data["firstname"], data["last_name"]
@@ -52,7 +48,6 @@ class Menu:
                     return True
 
     @staticmethod
-    # Display and allow to select an user
     def list_users(user: User, users_list: list[User]):
         chunks = [users_list[i : i + 9] for i in range(0, len(users_list), 9)]
         for i, value in enumerate(chunks):
@@ -68,7 +63,6 @@ class Menu:
                     continue
 
     @staticmethod
-    # find users with different filters
     def find_user(user: User):
         print("\n--- FIND USER ---")
         choice = Display.ask_enum_choice(user)
@@ -85,7 +79,6 @@ class Menu:
         Menu.list_users(user, users)
 
     @staticmethod
-    # Allow actions on the selected user
     def user(user: User, selected_user: User):
         Display.display_user(selected_user)
         choice = Display.ask_options_user()
@@ -126,7 +119,6 @@ class Menu:
                 return True
 
     @staticmethod
-    # Admin can update the selected user with differents parameters
     def update_user(user: User, updated_user: User):
         if user.role == Role.ADMIN and user.region != updated_user.region:
             print(
@@ -177,7 +169,6 @@ class Menu:
         return True
 
     @staticmethod
-    # Allow admin to update the user's role
     def update_role_user():
         Display.display_role_user()
         new_role = Display.ask_role_user()
