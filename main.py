@@ -47,5 +47,8 @@ def main():
     return 0
 
 
-if __name__ == "__main__":
-    main()
+try:
+    if __name__ == "__main__":
+        main()
+except KeyboardInterrupt:
+    print("See you soon space CowBoy.")
